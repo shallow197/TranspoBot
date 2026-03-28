@@ -1,0 +1,1235 @@
+﻿<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="ProgId" content="Word.Document">
+<meta name="Generator" content="TranspoBot Export">
+<title>Rapport TranspoBot GLSi L3 ESP/UCAD</title>
+<style>
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.35; max-width: 19cm; margin: 2cm auto; color: #222; }
+h1 { font-size: 18pt; color: #1a56db; margin-top: 24pt; page-break-after: avoid; }
+h2 { font-size: 14pt; color: #1e40af; margin-top: 18pt; page-break-after: avoid; }
+h3 { font-size: 12pt; margin-top: 14pt; page-break-after: avoid; }
+p { margin: 6pt 0; text-align: justify; }
+table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 10pt; }
+th, td { border: 1px solid #ccc; padding: 4pt 6pt; vertical-align: top; }
+th { background: #eff6ff; }
+ul { margin: 6pt 0 6pt 18pt; }
+li { margin: 3pt 0; }
+pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 8pt; font-size: 9pt; white-space: pre-wrap; }
+code { font-family: Consolas, monospace; font-size: 9.5pt; }
+.cover { text-align: center; margin-bottom: 36pt; page-break-after: always; }
+.cover .doctitle { font-size: 22pt; font-weight: bold; color: #1a56db; margin: 24pt 0; }
+.cover .subtitle { font-size: 14pt; margin: 12pt 0; }
+.cover .meta { font-size: 11pt; text-align: left; margin: 24pt auto; max-width: 14cm; }
+.toc-note { background: #fffbeb; border: 1px solid #fcd34d; padding: 10pt; margin: 12pt 0; font-size: 10pt; }
+.section-break { page-break-before: always; }
+hr { border: none; border-top: 1px solid #ddd; margin: 16pt 0; }
+@media print { body { max-width: 100%; } }
+</style>
+</head><body>
+
+
+
+<div class="cover">
+<p class="doctitle">TranspoBot — Rapport de projet</p>
+<p class="subtitle"><strong>Application web de gestion de transport urbain avec assistant conversationnel (Text-to-SQL)</strong></p>
+<p class="subtitle">Rapport de projet &mdash; Licence 3 GLSi &mdash; ESP / UCAD Dakar</p>
+<div class="meta">
+<p><strong>Encadrant :</strong> Pr. Ahmath Bamba MBACK&#201;</p>
+<p><strong>Ann&#233;e universitaire :</strong> 2025 &mdash; 2026</p>
+<p><em>Noms des &#233;tudiants et signatures : &#224; compl&#233;ter avant rendu.</em></p>
+</div></div>
+
+<table>
+<thead><tr>
+<th></th>
+<th></th>
+</tr></thead><tbody>
+<tr>
+<td><strong>&#201;tablissement</strong></td>
+<td>&#201;cole Sup&#233;rieure Polytechnique (ESP) — Universit&#233; Cheikh Anta Diop de Dakar (UCAD)</td>
+</tr>
+<tr>
+<td><strong>Fili&#232;re</strong></td>
+<td>G&#233;nie Logiciel et Syst&#232;mes d’Information (GLSi)</td>
+</tr>
+<tr>
+<td><strong>Niveau</strong></td>
+<td>Licence 3</td>
+</tr>
+<tr>
+<td><strong>Unit&#233; d’enseignement</strong></td>
+<td>Projet / Application web et bases de donn&#233;es</td>
+</tr>
+<tr>
+<td><strong>Titre du projet</strong></td>
+<td><strong>TranspoBot</strong> — Plateforme de pilotage d’une compagnie de transport avec interrogation en langage naturel</td>
+</tr>
+<tr>
+<td><strong>Encadrant p&#233;dagogique</strong></td>
+<td>Pr. Ahmath Bamba MBACK&#201;</td>
+</tr>
+<tr>
+<td><strong>Ann&#233;e universitaire</strong></td>
+<td>2025 — 2026</td>
+</tr>
+<tr>
+<td><strong>Date de rendu</strong></td>
+<td>*(&#224; compl&#233;ter)*</td>
+</tr>
+</tbody></table>
+
+<p><strong>&#201;tudiants du groupe</strong> *(&#224; compl&#233;ter)*</p>
+
+<table>
+<thead><tr>
+<th>Nom et pr&#233;nom</th>
+<th>Matricule</th>
+<th>Signature</th>
+</tr></thead><tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+
+<hr/>
+
+<h1>Table des mati&#232;res</h1>
+
+<p style='margin-left:12pt;'>1. Introduction et contexte  </p>
+<p style='margin-left:12pt;'>2. Dictionnaire de donn&#233;es  </p>
+<p style='margin-left:12pt;'>3. Mod&#232;le Conceptuel de Donn&#233;es (MCD)  </p>
+<p style='margin-left:12pt;'>4. Mod&#232;le Logique de Donn&#233;es (MLD) et Mod&#232;le Physique (MPD)  </p>
+<p style='margin-left:12pt;'>5. Architecture technique  </p>
+<p style='margin-left:12pt;'>6. Description des fonctionnalit&#233;s d&#233;velopp&#233;es  </p>
+<p style='margin-left:12pt;'>7. Prompt engineering et justification s&#233;curit&#233;  </p>
+<p style='margin-left:12pt;'>8. Exemples de dialogues avec le mod&#232;le de langage  </p>
+<p style='margin-left:12pt;'>9. Guide d’installation et de d&#233;ploiement  </p>
+<p style='margin-left:12pt;'>10. Tests r&#233;alis&#233;s et r&#233;sultats  </p>
+<p style='margin-left:12pt;'>11. Difficult&#233;s rencontr&#233;es et solutions  </p>
+<p style='margin-left:12pt;'>12. Conclusion et perspectives  </p>
+<p style='margin-left:12pt;'>13. Annexes (prompt syst&#232;me, sch&#233;ma SQL)  </p>
+<p style='margin-left:12pt;'>14. Bibliographie et webographie  </p>
+
+<hr/>
+
+<h1 class="section-break">1. Introduction et contexte</h1>
+
+<h2>1.1. Probl&#233;matique</h2>
+
+<p>Les op&#233;rateurs de transport collectif (lignes urbaines, interurbaines, navettes) doivent quotidiennement consolider des informations sur la flotte, les chauffeurs, les trajets effectu&#233;s, les recettes et les incidents. Ces donn&#233;es sont souvent stock&#233;es dans des bases relationnelles, alors que les d&#233;cideurs et gestionnaires n’ont pas toujours une ma&#238;trise approfondie du langage SQL. La traduction d’une question m&#233;tier (&#171; Quelle est la recette totale du mois de mars ? &#187;, &#171; Quels v&#233;hicules sont en maintenance ? &#187;) en requ&#234;te SQL peut constituer un frein &#224; l’exploitation des donn&#233;es.</p>
+
+<h2>1.2. Objectifs du projet</h2>
+
+<p>Le projet <strong>TranspoBot</strong> propose une application web dont les objectifs sont les suivants :</p>
+
+<ul><li><strong>Centraliser</strong> la gestion op&#233;rationnelle de la compagnie (v&#233;hicules, chauffeurs, lignes, tarifs, trajets, incidents) dans une base MySQL structur&#233;e.  </li></ul>
+<ul><li><strong>Offrir une interface de consultation</strong> (tableau de bord, listes) accessible depuis un navigateur, sans installation logicielle c&#244;t&#233; client.  </li></ul>
+<ul><li><strong>Permettre l’interrogation en langage naturel</strong> gr&#226;ce &#224; un assistant conversationnel : le syst&#232;me envoie la question &#224; un mod&#232;le de langage (LLM) configur&#233; pour produire une requ&#234;te <strong>SELECT</strong> uniquement, puis ex&#233;cute cette requ&#234;te et affiche les r&#233;sultats.  </li></ul>
+<ul><li><strong>S&#233;curiser la cha&#238;ne Text-to-SQL</strong> (contraintes sur le prompt, filtrage c&#244;t&#233; serveur, param&#233;trage des &#233;critures en base) afin de limiter les risques d’alt&#233;ration ou de destruction des donn&#233;es.</li></ul>
+
+<h2>1.3. P&#233;rim&#232;tre et positionnement</h2>
+
+<p>Le p&#233;rim&#232;tre fonctionnel couvre :  </p>
+<ul><li>la <strong>lecture</strong> des donn&#233;es via l’API REST et le chat (s&#233;lections SQL) ;  </li></ul>
+<ul><li>la <strong>cr&#233;ation</strong> de v&#233;hicules et de chauffeurs via des points d’entr&#233;e d&#233;di&#233;s (requ&#234;tes param&#233;tr&#233;es) ;  </li></ul>
+<ul><li>la <strong>visualisation</strong> de statistiques agr&#233;g&#233;es et de listes d&#233;taill&#233;es (v&#233;hicules, chauffeurs, incidents, lignes avec tarifs).</li></ul>
+
+<p>Le projet s’inscrit dans le cadre de la <strong>Licence 3 GLSi</strong> &#224; l’ESP/UCAD : il met en œuvre la mod&#233;lisation de donn&#233;es (MCD/MLD), la programmation web (FastAPI, HTML/CSS/JavaScript), l’acc&#232;s &#224; une base SGBDR (MySQL), ainsi que l’int&#233;gration d’un service d’intelligence artificielle g&#233;n&#233;rative (API OpenAI, mod&#232;le <strong>gpt-4o-mini</strong>).</p>
+
+<h2>1.4. Choix technologiques (synth&#232;se)</h2>
+
+<table>
+<thead><tr>
+<th>Couche</th>
+<th>Technologie</th>
+</tr></thead><tbody>
+<tr>
+<td>Backend</td>
+<td>Python 3, <strong>FastAPI</strong> (ASGI), <strong>Uvicorn</strong></td>
+</tr>
+<tr>
+<td>Persistance</td>
+<td><strong>MySQL</strong> 8.x (utf8mb4), connecteur `mysql-connector-python`</td>
+</tr>
+<tr>
+<td>Intelligence artificielle</td>
+<td>API <strong>OpenAI</strong> (chat completions), mod&#232;le <strong>gpt-4o-mini</strong> ; `temperature=0` pour la r&#233;duction de l’al&#233;atoire</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><strong>HTML5</strong>, <strong>CSS3</strong>, <strong>JavaScript</strong> (vanilla), sans framework</td>
+</tr>
+<tr>
+<td>Validation &amp; s&#233;rialisation</td>
+<td><strong>Pydantic</strong> v2</td>
+</tr>
+<tr>
+<td>D&#233;ploiement (exemple)</td>
+<td><strong>Railway</strong> (Procfile, `railway.json`, Dockerfile optionnel), variables d’environnement</td>
+</tr>
+</tbody></table>
+
+<h2>1.5. Cadre acad&#233;mique et m&#233;thodologie</h2>
+
+<p>Ce rapport s’inscrit dans l’enseignement de <strong>G&#233;nie Logiciel et Syst&#232;mes d’Information</strong> &#224; l’ESP/UCAD : il met en œuvre la mod&#233;lisation Merise (MCD, MLD), le passage au sch&#233;ma physique MySQL, l’architecture logicielle en couches, ainsi qu’une <strong>critique</strong> des choix techniques (s&#233;curit&#233;, performance, maintenabilit&#233;). La d&#233;marche adopt&#233;e suit un cycle it&#233;ratif : <strong>analyse du domaine</strong> (transport), <strong>conception</strong> des donn&#233;es et des interfaces, <strong>impl&#233;mentation</strong> (backend, frontend, int&#233;gration LLM), puis <strong>tests</strong> et validation.</p>
+
+<h2>1.6. &#201;tat de l’art succinct (Text-to-SQL et assistants)</h2>
+
+<p>Les syst&#232;mes <strong>Text-to-SQL</strong> combinent des mod&#232;les de langage et des bases relationnelles pour traduire une question en langage naturel en requ&#234;te SQL. Les travaux r&#233;cents montrent que les grands mod&#232;les de langage atteignent des scores &#233;lev&#233;s sur des benchmarks ; toutefois, en contexte <strong>production</strong>, il demeure n&#233;cessaire d’imposer des <strong>contraintes</strong> (lecture seule, sch&#233;ma connu, limitation des r&#233;sultats) et de <strong>valider</strong> les requ&#234;tes sur le serveur. TranspoBot illustre cette approche pragmatique : le LLM n’est pas un substitut &#224; la base de donn&#233;es, mais un <strong>g&#233;n&#233;rateur de requ&#234;tes</strong> supervis&#233; par des r&#232;gles applicatives.</p>
+
+<hr/>
+
+<h1 class="section-break">2. Dictionnaire de donn&#233;es</h1>
+
+<p>Le sch&#233;ma physique est d&#233;fini dans le script `schema.sql`. L’encodage retenu est <strong>utf8mb4</strong> avec <strong>utf8mb4_unicode_ci</strong>, pour le support des caract&#232;res &#233;tendus et des emojis &#233;ventuels dans l’interface.</p>
+
+<h2>2.1. Table `vehicules`</h2>
+
+<p>Repr&#233;sente une unit&#233; de la flotte (bus, minibus, taxi).</p>
+
+<table>
+<thead><tr>
+<th>Attribut</th>
+<th>Type</th>
+<th>Contraintes</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`id`</td>
+<td>INT</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>Identifiant unique du v&#233;hicule</td>
+</tr>
+<tr>
+<td>`immatriculation`</td>
+<td>VARCHAR(20)</td>
+<td>NOT NULL, UNIQUE</td>
+<td>Identifiant l&#233;gal du v&#233;hicule</td>
+</tr>
+<tr>
+<td>`type`</td>
+<td>ENUM</td>
+<td>&#39;bus&#39;, &#39;minibus&#39;, &#39;taxi&#39;</td>
+<td>Cat&#233;gorie</td>
+</tr>
+<tr>
+<td>`capacite`</td>
+<td>INT</td>
+<td>NOT NULL</td>
+<td>Nombre de places passagers</td>
+</tr>
+<tr>
+<td>`statut`</td>
+<td>ENUM</td>
+<td>&#39;actif&#39;, &#39;maintenance&#39;, &#39;hors_service&#39;</td>
+<td>Disponibilit&#233; op&#233;rationnelle</td>
+</tr>
+<tr>
+<td>`kilometrage`</td>
+<td>INT</td>
+<td>d&#233;faut 0</td>
+<td>Kilom&#233;trage courant</td>
+</tr>
+<tr>
+<td>`date_acquisition`</td>
+<td>DATE</td>
+<td>NULL autoris&#233;</td>
+<td>Date d’entr&#233;e dans la flotte</td>
+</tr>
+<tr>
+<td>`created_at`</td>
+<td>TIMESTAMP</td>
+<td>d&#233;faut CURRENT_TIMESTAMP</td>
+<td>Horodatage de cr&#233;ation de la ligne</td>
+</tr>
+</tbody></table>
+
+<h2>2.2. Table `chauffeurs`</h2>
+
+<p>Repr&#233;sente un conducteur de la compagnie.</p>
+
+<table>
+<thead><tr>
+<th>Attribut</th>
+<th>Type</th>
+<th>Contraintes</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`id`</td>
+<td>INT</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>Identifiant unique</td>
+</tr>
+<tr>
+<td>`nom`</td>
+<td>VARCHAR(100)</td>
+<td>NOT NULL</td>
+<td>Nom de famille</td>
+</tr>
+<tr>
+<td>`prenom`</td>
+<td>VARCHAR(100)</td>
+<td>NOT NULL</td>
+<td>Pr&#233;nom</td>
+</tr>
+<tr>
+<td>`telephone`</td>
+<td>VARCHAR(20)</td>
+<td>NULL</td>
+<td>Coordonn&#233;es</td>
+</tr>
+<tr>
+<td>`numero_permis`</td>
+<td>VARCHAR(30)</td>
+<td>NOT NULL, UNIQUE</td>
+<td>Identifiant du permis de conduire</td>
+</tr>
+<tr>
+<td>`categorie_permis`</td>
+<td>VARCHAR(5)</td>
+<td>NULL</td>
+<td>Cat&#233;gorie (ex. D, B)</td>
+</tr>
+<tr>
+<td>`disponibilite`</td>
+<td>BOOLEAN</td>
+<td>d&#233;faut TRUE</td>
+<td>Disponibilit&#233; pour affectation</td>
+</tr>
+<tr>
+<td>`vehicule_id`</td>
+<td>INT</td>
+<td>NULL, FK → `vehicules(id)`</td>
+<td>V&#233;hicule habituellement affect&#233; (optionnel)</td>
+</tr>
+<tr>
+<td>`date_embauche`</td>
+<td>DATE</td>
+<td>NULL</td>
+<td>Date d’embauche</td>
+</tr>
+<tr>
+<td>`created_at`</td>
+<td>TIMESTAMP</td>
+<td>d&#233;faut CURRENT_TIMESTAMP</td>
+<td>Horodatage de cr&#233;ation</td>
+</tr>
+</tbody></table>
+
+<h2>2.3. Table `lignes`</h2>
+
+<p>D&#233;crit une ligne commerciale (itin&#233;raire type) entre une origine et une destination.</p>
+
+<table>
+<thead><tr>
+<th>Attribut</th>
+<th>Type</th>
+<th>Contraintes</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`id`</td>
+<td>INT</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>Identifiant unique</td>
+</tr>
+<tr>
+<td>`code`</td>
+<td>VARCHAR(10)</td>
+<td>NOT NULL, UNIQUE</td>
+<td>Code court (ex. L1, L2)</td>
+</tr>
+<tr>
+<td>`nom`</td>
+<td>VARCHAR(100)</td>
+<td>NULL</td>
+<td>Libell&#233; descriptif</td>
+</tr>
+<tr>
+<td>`origine`</td>
+<td>VARCHAR(100)</td>
+<td>NOT NULL</td>
+<td>Point de d&#233;part</td>
+</tr>
+<tr>
+<td>`destination`</td>
+<td>VARCHAR(100)</td>
+<td>NOT NULL</td>
+<td>Point d’arriv&#233;e</td>
+</tr>
+<tr>
+<td>`distance_km`</td>
+<td>DECIMAL(6,2)</td>
+<td>NULL</td>
+<td>Distance indicative</td>
+</tr>
+<tr>
+<td>`duree_minutes`</td>
+<td>INT</td>
+<td>NULL</td>
+<td>Dur&#233;e indicative du trajet</td>
+</tr>
+</tbody></table>
+
+<h2>2.4. Table `tarifs`</h2>
+
+<p>Tarification par ligne et par type de client.</p>
+
+<table>
+<thead><tr>
+<th>Attribut</th>
+<th>Type</th>
+<th>Contraintes</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`id`</td>
+<td>INT</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>Identifiant unique</td>
+</tr>
+<tr>
+<td>`ligne_id`</td>
+<td>INT</td>
+<td>NOT NULL, FK → `lignes(id)`</td>
+<td>Ligne concern&#233;e</td>
+</tr>
+<tr>
+<td>`type_client`</td>
+<td>ENUM</td>
+<td>&#39;normal&#39;, &#39;etudiant&#39;, &#39;senior&#39;</td>
+<td>Cat&#233;gorie tarifaire</td>
+</tr>
+<tr>
+<td>`prix`</td>
+<td>DECIMAL(10,2)</td>
+<td>NOT NULL</td>
+<td>Montant (ex. en FCFA)</td>
+</tr>
+</tbody></table>
+
+<h2>2.5. Table `trajets`</h2>
+
+<p>Repr&#233;sente un trajet <strong>r&#233;ellement effectu&#233;</strong> (instance op&#233;rationnelle) : une ligne donn&#233;e, un chauffeur, un v&#233;hicule, des horaires et un indicateur financier.</p>
+
+<table>
+<thead><tr>
+<th>Attribut</th>
+<th>Type</th>
+<th>Contraintes</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`id`</td>
+<td>INT</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>Identifiant unique</td>
+</tr>
+<tr>
+<td>`ligne_id`</td>
+<td>INT</td>
+<td>NOT NULL, FK → `lignes(id)`</td>
+<td>Ligne concern&#233;e</td>
+</tr>
+<tr>
+<td>`chauffeur_id`</td>
+<td>INT</td>
+<td>NOT NULL, FK → `chauffeurs(id)`</td>
+<td>Chauffeur</td>
+</tr>
+<tr>
+<td>`vehicule_id`</td>
+<td>INT</td>
+<td>NOT NULL, FK → `vehicules(id)`</td>
+<td>V&#233;hicule utilis&#233;</td>
+</tr>
+<tr>
+<td>`date_heure_depart`</td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+<td>D&#233;part</td>
+</tr>
+<tr>
+<td>`date_heure_arrivee`</td>
+<td>DATETIME</td>
+<td>NULL</td>
+<td>Arriv&#233;e (NULL si en cours)</td>
+</tr>
+<tr>
+<td>`statut`</td>
+<td>ENUM</td>
+<td>&#39;planifie&#39;, &#39;en_cours&#39;, &#39;termine&#39;, &#39;annule&#39;</td>
+<td>Cycle de vie</td>
+</tr>
+<tr>
+<td>`nb_passagers`</td>
+<td>INT</td>
+<td>d&#233;faut 0</td>
+<td>Charge transport&#233;e</td>
+</tr>
+<tr>
+<td>`recette`</td>
+<td>DECIMAL(10,2)</td>
+<td>d&#233;faut 0</td>
+<td>Recette associ&#233;e au trajet</td>
+</tr>
+<tr>
+<td>`created_at`</td>
+<td>TIMESTAMP</td>
+<td>d&#233;faut CURRENT_TIMESTAMP</td>
+<td>Horodatage de cr&#233;ation</td>
+</tr>
+</tbody></table>
+
+<h2>2.6. Table `incidents`</h2>
+
+<p>&#201;v&#233;nement anormal li&#233; &#224; un trajet effectu&#233;.</p>
+
+<table>
+<thead><tr>
+<th>Attribut</th>
+<th>Type</th>
+<th>Contraintes</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`id`</td>
+<td>INT</td>
+<td>PK, AUTO_INCREMENT</td>
+<td>Identifiant unique</td>
+</tr>
+<tr>
+<td>`trajet_id`</td>
+<td>INT</td>
+<td>NOT NULL, FK → `trajets(id)`</td>
+<td>Trajet concern&#233;</td>
+</tr>
+<tr>
+<td>`type`</td>
+<td>ENUM</td>
+<td>&#39;panne&#39;, &#39;accident&#39;, &#39;retard&#39;, &#39;autre&#39;</td>
+<td>Nature de l’incident</td>
+</tr>
+<tr>
+<td>`description`</td>
+<td>TEXT</td>
+<td>NULL</td>
+<td>D&#233;tail libre</td>
+</tr>
+<tr>
+<td>`gravite`</td>
+<td>ENUM</td>
+<td>&#39;faible&#39;, &#39;moyen&#39;, &#39;grave&#39;</td>
+<td>Gravit&#233;</td>
+</tr>
+<tr>
+<td>`date_incident`</td>
+<td>DATETIME</td>
+<td>NOT NULL</td>
+<td>Date et heure de l’incident</td>
+</tr>
+<tr>
+<td>`resolu`</td>
+<td>BOOLEAN</td>
+<td>d&#233;faut FALSE</td>
+<td>Indique si le dossier est clos</td>
+</tr>
+<tr>
+<td>`created_at`</td>
+<td>TIMESTAMP</td>
+<td>d&#233;faut CURRENT_TIMESTAMP</td>
+<td>Horodatage de cr&#233;ation</td>
+</tr>
+</tbody></table>
+
+<hr/>
+
+<h1 class="section-break">3. Mod&#232;le Conceptuel de Donn&#233;es (MCD)</h1>
+
+<p>Le MCD exprime les <strong>entit&#233;s</strong> du domaine &#171; transport urbain &#187;, leurs <strong>attributs</strong> principaux et les <strong>associations</strong> avec cardinalit&#233;s. Il est d&#233;crit ici en langage naturel (repr&#233;sentation textuelle &#233;quivalente &#224; un diagramme Merise).</p>
+
+<h2>3.1. Entit&#233;s</h2>
+
+<ul><li><strong>VEHICULE</strong> : unit&#233; de la flotte (immatriculation, type, capacit&#233;, statut, kilom&#233;trage, date d’acquisition).  </li></ul>
+<ul><li><strong>CHAUFFEUR</strong> : personne habilit&#233;e &#224; conduire (nom, pr&#233;nom, t&#233;l&#233;phone, permis, disponibilit&#233;, date d’embauche).  </li></ul>
+<ul><li><strong>LIGNE</strong> : itin&#233;raire commercial (code, nom, origine, destination, distance, dur&#233;e).  </li></ul>
+<ul><li><strong>TARIF</strong> : grille tarifaire (type de client, prix) pour une ligne donn&#233;e.  </li></ul>
+<ul><li><strong>TRAJET</strong> : occurrence d’un service sur une ligne donn&#233;e, &#224; une date donn&#233;e, avec chauffeur et v&#233;hicule.  </li></ul>
+<ul><li><strong>INCIDENT</strong> : &#233;v&#233;nement li&#233; &#224; un trajet (type, description, gravit&#233;, date, r&#233;solution).</li></ul>
+
+<h2>3.2. Associations et cardinalit&#233;s</h2>
+
+<ul><li><strong>Affecter (CHAUFFEUR → VEHICULE)</strong> : un chauffeur peut &#234;tre affect&#233; &#224; <strong>z&#233;ro ou un</strong> v&#233;hicule &#171; principal &#187; ; un v&#233;hicule peut &#234;tre associ&#233; &#224; <strong>z&#233;ro ou un</strong> chauffeur dans cette mod&#233;lisation simplifi&#233;e (r&#233;f&#233;rence optionnelle `vehicule_id` c&#244;t&#233; chauffeur). Cette relation est <strong>optionnelle</strong> c&#244;t&#233; chauffeur pour permettre les affectations temporaires ou les chauffeurs sans v&#233;hicule fixe.</li></ul>
+
+<ul><li><strong>Composer (LIGNE → TARIF)</strong> : une ligne poss&#232;de <strong>un &#224; plusieurs</strong> tarifs (un par type de client ou combinaison m&#233;tier) ; chaque tarif concerne <strong>exactement une</strong> ligne. Cardinalit&#233; : <strong>LIGNE (1,n) — TARIF (1,1)</strong>.</li></ul>
+
+<ul><li><strong>R&#233;aliser (TRAJET)</strong> : un trajet est <strong>r&#233;alis&#233; sur</strong> une ligne (<strong>1,1</strong>), par <strong>un</strong> chauffeur (<strong>1,1</strong>), avec <strong>un</strong> v&#233;hicule (<strong>1,1</strong>). R&#233;ciproquement, une ligne, un chauffeur ou un v&#233;hicule peuvent intervenir dans <strong>plusieurs</strong> trajets au fil du temps.</li></ul>
+
+<ul><li><strong>Signaler (TRAJET → INCIDENT)</strong> : un trajet peut donner lieu &#224; <strong>z&#233;ro ou plusieurs</strong> incidents ; un incident est rattach&#233; &#224; <strong>exactement un</strong> trajet. Cardinalit&#233; : <strong>TRAJET (0,n) — INCIDENT (1,1)</strong>.</li></ul>
+
+<h2>3.3. Coh&#233;rence m&#233;tier</h2>
+
+<p>Le MCD distingue clairement la <strong>ligne</strong> (r&#233;f&#233;rentiel commercial) du <strong>trajet</strong> (ex&#233;cution r&#233;elle). Les <strong>tarifs</strong> d&#233;pendent de la ligne ; les <strong>recettes</strong> et <strong>passagers</strong> sont port&#233;s au niveau du <strong>trajet</strong>, ce qui refl&#232;te la comptabilit&#233; op&#233;rationnelle.</p>
+
+<h2>3.4. R&#232;gles de gestion (invariants)</h2>
+
+<ul><li>Un <strong>trajet</strong> doit r&#233;f&#233;rencer une ligne, un chauffeur et un v&#233;hicule <strong>existants</strong> (int&#233;grit&#233; r&#233;f&#233;rentielle).  </li></ul>
+<ul><li>Un <strong>incident</strong> est toujours rattach&#233; &#224; un <strong>trajet</strong> d&#233;j&#224; enregistr&#233; ; on ne mod&#233;lise pas d’incident &#171; hors trajet &#187; dans cette version.  </li></ul>
+<ul><li>Les <strong>tarifs</strong> sont multi-valu&#233;s par ligne (plusieurs types de client) ; l’absence de tarif pour une ligne donn&#233;e se traduit par une liste vide c&#244;t&#233; API apr&#232;s jointure externe.  </li></ul>
+<ul><li>La <strong>recette</strong> est stock&#233;e au niveau du trajet ; elle peut diff&#233;rer du calcul th&#233;orique &#171; tarif &#215; passagers &#187; selon les remises ou les r&#232;gles locales non mod&#233;lis&#233;es.</li></ul>
+
+<hr/>
+
+<h1 class="section-break">4. Mod&#232;le Logique de Donn&#233;es (MLD)</h1>
+
+<p>Le MLD relaie le MCD vers le sch&#233;ma relationnel MySQL : chaque entit&#233; forte devient une table ; les associations sont traduites en <strong>cl&#233;s &#233;trang&#232;res</strong> avec les r&#232;gles d’int&#233;grit&#233; r&#233;f&#233;rentielle.</p>
+
+<h2>4.1. Cl&#233;s primaires</h2>
+
+<table>
+<thead><tr>
+<th>Table</th>
+<th>Cl&#233; primaire</th>
+</tr></thead><tbody>
+<tr>
+<td>`vehicules`</td>
+<td>`id`</td>
+</tr>
+<tr>
+<td>`chauffeurs`</td>
+<td>`id`</td>
+</tr>
+<tr>
+<td>`lignes`</td>
+<td>`id`</td>
+</tr>
+<tr>
+<td>`tarifs`</td>
+<td>`id`</td>
+</tr>
+<tr>
+<td>`trajets`</td>
+<td>`id`</td>
+</tr>
+<tr>
+<td>`incidents`</td>
+<td>`id`</td>
+</tr>
+</tbody></table>
+
+<h2>4.2. Cl&#233;s &#233;trang&#232;res</h2>
+
+<table>
+<thead><tr>
+<th>Table</th>
+<th>Attribut</th>
+<th>R&#233;f&#233;rence</th>
+</tr></thead><tbody>
+<tr>
+<td>`chauffeurs`</td>
+<td>`vehicule_id`</td>
+<td>`vehicules(id)`</td>
+</tr>
+<tr>
+<td>`tarifs`</td>
+<td>`ligne_id`</td>
+<td>`lignes(id)`</td>
+</tr>
+<tr>
+<td>`trajets`</td>
+<td>`ligne_id`</td>
+<td>`lignes(id)`</td>
+</tr>
+<tr>
+<td>`trajets`</td>
+<td>`chauffeur_id`</td>
+<td>`chauffeurs(id)`</td>
+</tr>
+<tr>
+<td>`trajets`</td>
+<td>`vehicule_id`</td>
+<td>`vehicules(id)`</td>
+</tr>
+<tr>
+<td>`incidents`</td>
+<td>`trajet_id`</td>
+<td>`trajets(id)`</td>
+</tr>
+</tbody></table>
+
+<h2>4.3. Contraintes d’unicit&#233;</h2>
+
+<ul><li>`vehicules.immatriculation` : UNIQUE.  </li></ul>
+<ul><li>`chauffeurs.numero_permis` : UNIQUE.  </li></ul>
+<ul><li>`lignes.code` : UNIQUE.</li></ul>
+
+<h2>4.4. Normalisation</h2>
+
+<p>Le sch&#233;ma est en <strong>troisi&#232;me forme normale (3FN)</strong> pour les entit&#233;s principales : les attributs non cl&#233;s d&#233;pendent directement de la cl&#233; primaire, et les d&#233;pendances transitives &#233;videntes sont &#233;vit&#233;es (les tarifs sont isol&#233;s dans `tarifs`, les recettes par trajet dans `trajets`).</p>
+
+<h2>4.5. Mod&#232;le Physique de Donn&#233;es (MPD) — impl&#233;mentation MySQL</h2>
+
+<p>Le passage au MPD consiste en la cr&#233;ation effective des tables via `CREATE TABLE`, le choix des types (`INT`, `VARCHAR`, `DECIMAL`, `ENUM`, `DATETIME`, `BOOLEAN`, `TEXT`, `TIMESTAMP`) et l’activation des <strong>cl&#233;s &#233;trang&#232;res</strong> au sein du moteur InnoDB. Les `ENUM` assurent un <strong>domaine de valeurs</strong> contraint c&#244;t&#233; SGBD (types de v&#233;hicules, statuts de trajet, gravit&#233; d’incident). Les index implicites sur les cl&#233;s primaires et les index UNIQUE (`immatriculation`, `numero_permis`, `code` ligne) favorisent les jointures et les recherches fr&#233;quentes. Le script `schema.sql` inclut en outre un <strong>jeu de donn&#233;es</strong> repr&#233;sentatif (v&#233;hicules, chauffeurs, lignes, tarifs, trajets, incidents) permettant de valider l’application sans saisie manuelle prolong&#233;e.</p>
+
+<hr/>
+
+<h1 class="section-break">5. Architecture technique</h1>
+
+<h2>5.1. Vue d’ensemble</h2>
+
+<p>L’application suit une architecture <strong>client-serveur</strong> en trois blocs :</p>
+
+<p style='margin-left:12pt;'>1. <strong>Client</strong> : navigateur web (HTML/CSS/JS) ; consommation des API REST en JSON (`fetch`).  </p>
+<p style='margin-left:12pt;'>2. <strong>Serveur applicatif</strong> : FastAPI (Python) ; routage HTTP, validation Pydantic, ex&#233;cution SQL, appel HTTP sortant vers le LLM.  </p>
+<p style='margin-left:12pt;'>3. <strong>Base de donn&#233;es</strong> : MySQL ; persistance relationnelle.</p>
+
+<p>Le sch&#233;ma logique suivant r&#233;sume les flux :</p>
+
+<pre>
+┌─────────────────┐     HTTPS/HTTP      ┌──────────────────────────┐
+│  Navigateur     │ ◄──────────────────► │  FastAPI (Uvicorn)       │
+│  (HTML/JS)      │  JSON /api/*        │  app.py                  │
+└─────────────────┘                     │  • Routes REST           │
+        │                               │  • execute_query / insert│
+        │                               │  • ask_llm()             │
+        │                               └───────────┬──────────────┘
+        │                                           │
+        │                                           │ mysql-connector
+        │                                           ▼
+        │                               ┌──────────────────────────┐
+        │                               │  MySQL (transpobot)      │
+        │                               └──────────────────────────┘
+        │                                           ▲
+        │                               │ HTTPS      │
+        │                               │ OpenAI API │
+        │                               └────────────┘
+        │                                           │
+        └───────────────────────────────────────────┘
+                    (optionnel : m&#234;me origine si
+                     statique servi par FastAPI)
+</pre>
+
+<h2>5.2. R&#244;le des composants</h2>
+
+<ul><li><strong>FastAPI</strong> : expose les endpoints (`/api/chat`, `/api/stats`, `/api/vehicules`, etc.), documente automatiquement l’API (`/docs`), g&#232;re les erreurs HTTP (403, 503, 400).  </li></ul>
+<ul><li><strong>Uvicorn</strong> : serveur ASGI pour le d&#233;ploiement en production.  </li></ul>
+<ul><li><strong>MySQL</strong> : stockage transactionnel ; les jointures SQL pour les vues &#171; incidents &#187; ou &#171; trajets r&#233;cents &#187; sont ex&#233;cut&#233;es c&#244;t&#233; serveur.  </li></ul>
+<ul><li><strong>StaticFiles</strong> : le dossier `static/` peut &#234;tre mont&#233; &#224; la racine pour servir `index.html` (d&#233;ploiement unifi&#233;).  </li></ul>
+<ul><li><strong>OpenAI</strong> : g&#233;n&#233;ration de <strong>SELECT</strong> &#224; partir du prompt syst&#232;me et de la question utilisateur.</li></ul>
+
+<h2>5.3. Variables d’environnement</h2>
+
+<table>
+<thead><tr>
+<th>Variable</th>
+<th>R&#244;le</th>
+</tr></thead><tbody>
+<tr>
+<td>`DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`</td>
+<td>Connexion MySQL</td>
+</tr>
+<tr>
+<td>`OPENAI_API_KEY`</td>
+<td>Authentification API OpenAI</td>
+</tr>
+<tr>
+<td>`LLM_MODEL`</td>
+<td>Mod&#232;le (ex. `gpt-4o-mini`)</td>
+</tr>
+<tr>
+<td>`LLM_BASE_URL`</td>
+<td>Point d’acc&#232;s (par d&#233;faut `https://api.openai.com/v1`)</td>
+</tr>
+</tbody></table>
+
+<h2>5.4. S&#233;quence type &#171; question utilisateur &#187; (logique)</h2>
+
+<p style='margin-left:12pt;'>1. Le navigateur envoie `POST /api/chat` avec `{ &quot;question&quot;: &quot;...&quot; }`.  </p>
+<p style='margin-left:12pt;'>2. FastAPI valide le corps JSON (mod&#232;le Pydantic `ChatMessage`).  </p>
+<p style='margin-left:12pt;'>3. La fonction `ask_llm` envoie &#224; l’API OpenAI les messages <strong>syst&#232;me</strong> (prompt + sch&#233;ma) et <strong>utilisateur</strong> (question).  </p>
+<p style='margin-left:12pt;'>4. La r&#233;ponse textuelle est <strong>pars&#233;e</strong> pour extraire un objet JSON contenant `sql` et `explication`.  </p>
+<p style='margin-left:12pt;'>5. Si `sql` est d&#233;fini, `execute_query` v&#233;rifie l’absence de mots-cl&#233;s interdits, ouvre une connexion MySQL, ex&#233;cute la requ&#234;te et retourne les lignes sous forme de dictionnaires.  </p>
+<p style='margin-left:12pt;'>6. La r&#233;ponse HTTP agr&#232;ge l’explication, le SQL, les donn&#233;es et le nombre de lignes.</p>
+
+<p>Ce sc&#233;nario met en &#233;vidence la <strong>s&#233;paration</strong> entre g&#233;n&#233;ration (LLM) et ex&#233;cution (MySQL), point central de l’architecture.</p>
+
+<hr/>
+
+<h1 class="section-break">6. Description des fonctionnalit&#233;s d&#233;velopp&#233;es</h1>
+
+<h2>6.1. Interface web (frontend)</h2>
+
+<ul><li><strong>Tableau de bord</strong> : indicateurs agr&#233;g&#233;s (nombre de trajets termin&#233;s, trajets en cours, v&#233;hicules actifs, incidents non r&#233;solus, <strong>recette totale</strong> format&#233;e en FCFA).  </li></ul>
+<ul><li><strong>Onglets</strong> : listes <strong>V&#233;hicules</strong> (badges de statut color&#233;s), <strong>Chauffeurs</strong>, <strong>Incidents</strong> ; chargement diff&#233;r&#233; &#224; la premi&#232;re ouverture.  </li></ul>
+<ul><li><strong>Trajets r&#233;cents</strong> : synth&#232;se des derniers trajets avec statut.  </li></ul>
+<ul><li><strong>Assistant conversationnel</strong> : saisie de questions, suggestions de requ&#234;tes, affichage de la r&#233;ponse, du SQL et d’un tableau de r&#233;sultats.  </li></ul>
+<ul><li><strong>Exp&#233;rience utilisateur</strong> : indicateur de chargement (spinner), mise en page responsive (grilles adaptatives, d&#233;filement horizontal des tableaux sur mobile).</li></ul>
+
+<h2>6.2. API REST (backend)</h2>
+
+<table>
+<thead><tr>
+<th>M&#233;thode</th>
+<th>Chemin</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td>`POST`</td>
+<td>`/api/chat`</td>
+<td>Question en langage naturel → r&#233;ponse LLM + ex&#233;cution SQL + donn&#233;es</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/api/stats`</td>
+<td>Statistiques agr&#233;g&#233;es pour le tableau de bord</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/api/vehicules`</td>
+<td>Liste des v&#233;hicules</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/api/chauffeurs`</td>
+<td>Chauffeurs avec immatriculation du v&#233;hicule joint</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/api/trajets/recent`</td>
+<td>Trajets r&#233;cents avec ligne et chauffeur</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/api/incidents`</td>
+<td>Incidents avec trajet, chauffeur et ligne</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/api/lignes`</td>
+<td>Lignes avec tarifs agr&#233;g&#233;s par ligne</td>
+</tr>
+<tr>
+<td>`POST`</td>
+<td>`/api/vehicules`</td>
+<td>Cr&#233;ation d’un v&#233;hicule (corps JSON valid&#233; par Pydantic)</td>
+</tr>
+<tr>
+<td>`POST`</td>
+<td>`/api/chauffeurs`</td>
+<td>Cr&#233;ation d’un chauffeur</td>
+</tr>
+<tr>
+<td>`GET`</td>
+<td>`/health`</td>
+<td>Health check pour le d&#233;ploiement</td>
+</tr>
+</tbody></table>
+
+<h2>6.3. Cha&#238;ne Text-to-SQL</h2>
+
+<p style='margin-left:12pt;'>1. L’utilisateur envoie une question.  </p>
+<p style='margin-left:12pt;'>2. Le backend appelle le LLM avec le <strong>prompt syst&#232;me</strong> (sch&#233;ma + r&#232;gles).  </p>
+<p style='margin-left:12pt;'>3. La r&#233;ponse est pars&#233;e en JSON (`sql`, `explication`).  </p>
+<p style='margin-left:12pt;'>4. Si `sql` est non nul, `execute_query` applique un <strong>filtrage</strong> (lecture seule) puis ex&#233;cute la requ&#234;te.  </p>
+<p style='margin-left:12pt;'>5. La r&#233;ponse JSON regroupe explication, SQL, donn&#233;es et nombre de lignes.</p>
+
+<hr/>
+
+<h1 class="section-break">7. Prompt engineering et justification s&#233;curit&#233;</h1>
+
+<h2>7.1. Contenu du prompt syst&#232;me (extrait logique)</h2>
+
+<p>Le prompt syst&#232;me int&#233;gr&#233; dans `app.py` assigne au mod&#232;le le r&#244;le d’assistant <strong>TranspoBot</strong>, injecte une description synth&#233;tique des tables (`DB_SCHEMA`) et impose des r&#232;gles :</p>
+
+<p style='margin-left:12pt;'>1. <strong>G&#233;n&#233;rer uniquement des requ&#234;tes SELECT</strong> (pas d’INSERT, UPDATE, DELETE, DROP).  </p>
+<p style='margin-left:12pt;'>2. <strong>R&#233;pondre en JSON</strong> avec les cl&#233;s `sql` et `explication` ; si la question ne peut pas &#234;tre traduite, retourner `sql: null` avec une explication.  </p>
+<p style='margin-left:12pt;'>3. <strong>Utiliser des alias</strong> clairs et <strong>LIMIT 100</strong> pour borner les r&#233;sultats.</p>
+
+<h2>7.2. Param&#232;tres du mod&#232;le</h2>
+
+<ul><li><strong>`temperature = 0`</strong> : r&#233;duit la variabilit&#233; des sorties, favorise des requ&#234;tes plus stables et reproductibles.  </li></ul>
+<ul><li><strong>Timeout HTTP</strong> (ex. 30 s) : limite le blocage en cas de latence r&#233;seau.</li></ul>
+
+<h2>7.3. Justification s&#233;curit&#233; (d&#233;fense en profondeur)</h2>
+
+<p>La s&#233;curit&#233; ne repose pas uniquement sur le <strong>prompt</strong> (qui peut &#234;tre contourn&#233; ou mal interpr&#233;t&#233;). Le backend impl&#233;mente des <strong>contr&#244;les compl&#233;mentaires</strong> :</p>
+
+<p style='margin-left:12pt;'>1. <strong>Filtrage syntaxique</strong> (`execute_query`) : rejet (HTTP 403) si la cha&#238;ne SQL contient les mots-cl&#233;s `INSERT`, `UPDATE`, `DELETE`, `DROP` (expression r&#233;guli&#232;re insensible &#224; la casse). Ainsi, m&#234;me une r&#233;ponse LLM malveillante ou erron&#233;e ne peut pas ex&#233;cuter ces op&#233;rations via le chemin &#171; chat &#187;.  </p>
+<p style='margin-left:12pt;'>2. <strong>&#201;critures s&#233;par&#233;es</strong> : les cr&#233;ations de v&#233;hicules et chauffeurs passent par des <strong>requ&#234;tes param&#233;tr&#233;es</strong> (`%s`) et des mod&#232;les Pydantic, ce qui limite l’injection SQL par concat&#233;nation de cha&#238;nes.  </p>
+<p style='margin-left:12pt;'>3. <strong>Gestion des erreurs MySQL</strong> : messages d’erreur explicites c&#244;t&#233; API (503 en cas de connexion ou d’ex&#233;cution SQL en lecture), &#233;vitant les plantages silencieux.</p>
+
+<h2>7.4. Limites</h2>
+
+<ul><li>Les requ&#234;tes <strong>SELECT</strong> mal formul&#233;es peuvent encore &#234;tre co&#251;teuses (jointures lourdes) : le <strong>LIMIT</strong> dans le prompt et les index sur les cl&#233;s &#233;trang&#232;res limitent partiellement le risque.  </li></ul>
+<ul><li>Une <strong>fuite de donn&#233;es</strong> par requ&#234;te SELECT trop large reste possible : des politiques de r&#244;les MySQL ou un sch&#233;ma en lecture restreinte pourraient &#234;tre ajout&#233;s en prolongement.</li></ul>
+
+<hr/>
+
+<h1 class="section-break">8. Exemples de dialogues avec le mod&#232;le de langage</h1>
+
+<p>Les cinq exemples suivants illustrent le <strong>comportement attendu</strong> du mod&#232;le (questions m&#233;tier, SQL g&#233;n&#233;r&#233; et interpr&#233;tation). Les requ&#234;tes SQL sont <strong>indicatives</strong> et align&#233;es sur le sch&#233;ma `transpobot` ; en production, la formulation exacte peut varier l&#233;g&#232;rement tout en restant s&#233;mantiquement &#233;quivalente.</p>
+
+<h2>Exemple 1 — Agr&#233;gation simple</h2>
+
+<table>
+<thead><tr>
+<th>&#201;l&#233;ment</th>
+<th>Contenu</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Utilisateur</strong></td>
+<td>&#171; Combien de trajets ont &#233;t&#233; marqu&#233;s comme termin&#233;s ? &#187;</td>
+</tr>
+<tr>
+<td><strong>SQL g&#233;n&#233;r&#233;</strong></td>
+<td>`SELECT COUNT(*) AS nb_trajets_termines FROM trajets WHERE statut = &#39;termine&#39; LIMIT 100;`</td>
+</tr>
+<tr>
+<td><strong>Interpr&#233;tation</strong></td>
+<td>Comptage des enregistrements `trajets` dont le statut op&#233;rationnel est &#171; termin&#233; &#187;.</td>
+</tr>
+</tbody></table>
+
+<h2>Exemple 2 — Filtrage sur la flotte</h2>
+
+<table>
+<thead><tr>
+<th>&#201;l&#233;ment</th>
+<th>Contenu</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Utilisateur</strong></td>
+<td>&#171; Quels v&#233;hicules sont actuellement en maintenance ? &#187;</td>
+</tr>
+<tr>
+<td><strong>SQL g&#233;n&#233;r&#233;</strong></td>
+<td>`SELECT id, immatriculation, type, capacite, kilometrage FROM vehicules WHERE statut = &#39;maintenance&#39; ORDER BY immatriculation LIMIT 100;`</td>
+</tr>
+<tr>
+<td><strong>Interpr&#233;tation</strong></td>
+<td>S&#233;lection des v&#233;hicules dont le statut est &#171; maintenance &#187;, avec informations d’identification.</td>
+</tr>
+</tbody></table>
+
+<h2>Exemple 3 — Jointure et agr&#233;gation financi&#232;re</h2>
+
+<table>
+<thead><tr>
+<th>&#201;l&#233;ment</th>
+<th>Contenu</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Utilisateur</strong></td>
+<td>&#171; Quelle est la recette totale des trajets termin&#233;s ? &#187;</td>
+</tr>
+<tr>
+<td><strong>SQL g&#233;n&#233;r&#233;</strong></td>
+<td>`SELECT COALESCE(SUM(recette), 0) AS recette_totale FROM trajets WHERE statut = &#39;termine&#39; LIMIT 100;`</td>
+</tr>
+<tr>
+<td><strong>Interpr&#233;tation</strong></td>
+<td>Somme des recettes pour les trajets compl&#233;t&#233;s ; `COALESCE` g&#232;re l’absence de lignes.</td>
+</tr>
+</tbody></table>
+
+<h2>Exemple 4 — Incidents non r&#233;solus</h2>
+
+<table>
+<thead><tr>
+<th>&#201;l&#233;ment</th>
+<th>Contenu</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Utilisateur</strong></td>
+<td>&#171; Liste les incidents graves qui ne sont pas encore r&#233;solus. &#187;</td>
+</tr>
+<tr>
+<td><strong>SQL g&#233;n&#233;r&#233;</strong></td>
+<td>`SELECT i.id, i.type, i.description, i.date_incident, t.id AS trajet_id FROM incidents i JOIN trajets t ON i.trajet_id = t.id WHERE i.gravite = &#39;grave&#39; AND i.resolu = FALSE ORDER BY i.date_incident DESC LIMIT 100;`</td>
+</tr>
+<tr>
+<td><strong>Interpr&#233;tation</strong></td>
+<td>Filtrage sur la gravit&#233; et le flag de r&#233;solution ; jointure avec `trajets` pour contextualiser l’incident.</td>
+</tr>
+</tbody></table>
+
+<h2>Exemple 5 — Question hors p&#233;rim&#232;tre SQL</h2>
+
+<table>
+<thead><tr>
+<th>&#201;l&#233;ment</th>
+<th>Contenu</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Utilisateur</strong></td>
+<td>&#171; R&#233;dige un email de plainte pour un client &#187;</td>
+</tr>
+<tr>
+<td><strong>R&#233;ponse LLM attendue</strong></td>
+<td>`{ &quot;sql&quot;: null, &quot;explication&quot;: &quot;La demande porte sur la r&#233;daction d’un courrier et non sur une interrogation de la base de donn&#233;es ; aucune requ&#234;te SQL n’est applicable.&quot; }`</td>
+</tr>
+<tr>
+<td><strong>Interpr&#233;tation</strong></td>
+<td>Le prompt syst&#232;me impose de renvoyer `sql` nul lorsque la question n’est pas adressable par la base.</td>
+</tr>
+</tbody></table>
+
+<hr/>
+
+<h1 class="section-break">9. Guide d’installation et de d&#233;ploiement</h1>
+
+<h2>9.1. Pr&#233;requis</h2>
+
+<ul><li>Python 3.10 ou sup&#233;rieur  </li></ul>
+<ul><li>MySQL Server 8.x (ou &#233;quivalent compatible)  </li></ul>
+<ul><li>Compte OpenAI avec cl&#233; API (pour le chat LLM)  </li></ul>
+<ul><li>`pip` pour l’installation des d&#233;pendances</li></ul>
+
+<h2>9.2. Installation locale</h2>
+
+<p style='margin-left:12pt;'>1. <strong>Cloner ou copier</strong> le d&#233;p&#244;t du projet.  </p>
+<p style='margin-left:12pt;'>2. <strong>Cr&#233;er la base</strong> :  </p>
+<p>   `mysql -u root -p &lt; schema.sql`  </p>
+<p style='margin-left:12pt;'>3. <strong>Configurer les variables</strong> : copier `.env.example` vers `.env` et renseigner `DB_*`, `OPENAI_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL`.  </p>
+<p style='margin-left:12pt;'>4. <strong>Installer les paquets</strong> :  </p>
+<p>   `pip install -r requirements.txt`  </p>
+<p style='margin-left:12pt;'>5. <strong>Lancer le serveur</strong> :  </p>
+<p>   `python app.py`  </p>
+<p>   ou  </p>
+<p>   `uvicorn app:app --host 0.0.0.0 --port 8000`  </p>
+<p style='margin-left:12pt;'>6. <strong>Acc&#233;der &#224; l’interface</strong> : ouvrir l’URL du serveur (fichiers statiques servis depuis `static/` si le montage activ&#233;).</p>
+
+<h2>9.3. D&#233;ploiement sur Railway (exemple)</h2>
+
+<p style='margin-left:12pt;'>1. Cr&#233;er un projet sur Railway et lier le d&#233;p&#244;t Git.  </p>
+<p style='margin-left:12pt;'>2. Ajouter une <strong>base MySQL</strong> (plugin Railway) ou un fournisseur externe ; renseigner `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` dans les variables du service applicatif.  </p>
+<p style='margin-left:12pt;'>3. D&#233;finir `OPENAI_API_KEY`, `LLM_MODEL`, `LLM_BASE_URL`.  </p>
+<p style='margin-left:12pt;'>4. Utiliser le <strong>Procfile</strong> (`web: uvicorn app:app --host 0.0.0.0 --port $PORT`) ou la commande `startCommand` du fichier `railway.json`.  </p>
+<p style='margin-left:12pt;'>5. Railway injecte la variable `PORT` ; le conteneur Docker optionnel (`Dockerfile`) utilise `PORT` avec repli sur 8000 en local.  </p>
+<p style='margin-left:12pt;'>6. V&#233;rifier le endpoint `/health` apr&#232;s d&#233;ploiement.</p>
+
+<h2>9.4. Docker (optionnel)</h2>
+
+<ul><li><strong>Build</strong> : `docker build -t transpobot .`  </li></ul>
+<ul><li><strong>Run</strong> : passer les variables d’environnement (`-e DB_HOST=...`) et exposer le port publi&#233;.</li></ul>
+
+<hr/>
+
+<h1 class="section-break">10. Tests r&#233;alis&#233;s et r&#233;sultats</h1>
+
+<h2>10.1. Tests manuels API</h2>
+
+<table>
+<thead><tr>
+<th>Test</th>
+<th>Proc&#233;dure</th>
+<th>R&#233;sultat attendu</th>
+</tr></thead><tbody>
+<tr>
+<td>Sant&#233;</td>
+<td>`GET /health`</td>
+<td>JSON `status: ok`</td>
+</tr>
+<tr>
+<td>Statistiques</td>
+<td>`GET /api/stats`</td>
+<td>Objet JSON avec compteurs et `recette_totale`</td>
+</tr>
+<tr>
+<td>Liste v&#233;hicules</td>
+<td>`GET /api/vehicules`</td>
+<td>Tableau JSON des v&#233;hicules</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>`POST /api/chat` avec JSON `{&quot;question&quot;:&quot;...&quot;}`</td>
+<td>R&#233;ponse avec `answer`, `sql`, `data` ou erreur contr&#244;l&#233;e</td>
+</tr>
+<tr>
+<td>Lecture interdite</td>
+<td>Envoyer SQL avec `DELETE` via le flux chat (si le LLM le produisait)</td>
+<td><strong>403</strong> c&#244;t&#233; `execute_query`</td>
+</tr>
+</tbody></table>
+
+<h2>10.2. Tests interface</h2>
+
+<ul><li><strong>Navigation</strong> entre onglets : chargement des listes et affichage des badges.  </li></ul>
+<ul><li><strong>Responsive</strong> : r&#233;duction de la largeur de fen&#234;tre ; v&#233;rification du d&#233;filement horizontal des tableaux.  </li></ul>
+<ul><li><strong>Spinner</strong> : visibilit&#233; pendant les requ&#234;tes `fetch`.</li></ul>
+
+<h2>10.3. Tests de base de donn&#233;es</h2>
+
+<ul><li>Ex&#233;cution du script `schema.sql` et contr&#244;le des <strong>cl&#233;s &#233;trang&#232;res</strong> (insertion de trajets avec identifiants valides).  </li></ul>
+<ul><li>V&#233;rification des <strong>donn&#233;es de test</strong> (v&#233;hicules, chauffeurs, lignes, trajets, incidents).</li></ul>
+
+<h2>10.4. Synth&#232;se</h2>
+
+<p>Les tests confirment la <strong>coh&#233;rence</strong> entre le MLD, l’API et l’interface. Les erreurs de connexion MySQL sont renvoy&#233;es de fa&#231;on <strong>explicite</strong> (HTTP 503), ce qui facilite le diagnostic en environnement de production.</p>
+
+<h2>10.5. Matrice de tests fonctionnels (r&#233;capitulatif)</h2>
+
+<table>
+<thead><tr>
+<th>ID</th>
+<th>Fonctionnalit&#233;</th>
+<th>M&#233;thode / chemin</th>
+<th>Crit&#232;re de succ&#232;s</th>
+</tr></thead><tbody>
+<tr>
+<td>TF-01</td>
+<td>Affichage tableau de bord</td>
+<td>Interface + `GET /api/stats`</td>
+<td>Cinq indicateurs coh&#233;rents avec la base</td>
+</tr>
+<tr>
+<td>TF-02</td>
+<td>Liste v&#233;hicules avec statut</td>
+<td>Onglet + `GET /api/vehicules`</td>
+<td>Badges conformes aux valeurs ENUM</td>
+</tr>
+<tr>
+<td>TF-03</td>
+<td>Liste chauffeurs</td>
+<td>Onglet + `GET /api/chauffeurs`</td>
+<td>Jointure optionnelle v&#233;hicule</td>
+</tr>
+<tr>
+<td>TF-04</td>
+<td>Liste incidents</td>
+<td>Onglet + `GET /api/incidents`</td>
+<td>Pr&#233;sence ligne, chauffeur, gravit&#233;</td>
+</tr>
+<tr>
+<td>TF-05</td>
+<td>Chat Text-to-SQL</td>
+<td>`POST /api/chat`</td>
+<td>R&#233;ponse JSON avec donn&#233;es ou explication sans SQL</td>
+</tr>
+<tr>
+<td>TF-06</td>
+<td>Blocage requ&#234;te dangereuse</td>
+<td>Simulation / test manuel</td>
+<td>Code HTTP 403 si mots-cl&#233;s interdits</td>
+</tr>
+<tr>
+<td>TF-07</td>
+<td>Cr&#233;ation ressource</td>
+<td>`POST /api/vehicules` ou `chauffeurs`</td>
+<td>Code 200 et identifiant retourn&#233;</td>
+</tr>
+<tr>
+<td>TF-08</td>
+<td>Health check d&#233;ploiement</td>
+<td>`GET /health`</td>
+<td>Statut OK pour orchestrateurs</td>
+</tr>
+</tbody></table>
+
+<hr/>
+
+<h1 class="section-break">11. Difficult&#233;s rencontr&#233;es et solutions</h1>
+
+<table>
+<thead><tr>
+<th>Difficult&#233;</th>
+<th>Solution mise en œuvre</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Hallucinations SQL</strong> du LLM (syntaxe ou noms de colonnes)</td>
+<td>Prompt syst&#232;me + sch&#233;ma rappel&#233; dans `DB_SCHEMA` ; `temperature=0` ; messages d’erreur MySQL remont&#233;s &#224; l’utilisateur.</td>
+</tr>
+<tr>
+<td><strong>Risque d’injection ou de DML</strong> via le chat</td>
+<td>Double barri&#232;re : consigne &#171; SELECT uniquement &#187; + filtrage regex c&#244;t&#233; serveur dans `execute_query`.</td>
+</tr>
+<tr>
+<td><strong>CORS et origine</strong> du frontend</td>
+<td>Middleware CORS permissif en d&#233;veloppement ; en production, restreindre `allow_origins` au domaine du front.</td>
+</tr>
+<tr>
+<td><strong>Montage StaticFiles</strong> &#224; la racine</td>
+<td>Enregistrement du `mount` <strong>apr&#232;s</strong> les routes API pour pr&#233;server `/api/*` et `/docs`.</td>
+</tr>
+<tr>
+<td><strong>D&#233;ploiement</strong> (PORT, variables)</td>
+<td>Procfile et `railway.json` align&#233;s sur `uvicorn` et `$PORT` ; variables sensibles hors d&#233;p&#244;t.</td>
+</tr>
+<tr>
+<td><strong>Parsing de la r&#233;ponse LLM</strong></td>
+<td>Extraction du premier objet JSON par expression r&#233;guli&#232;re ; en cas d’&#233;chec, erreur 500 c&#244;t&#233; chat — am&#233;lioration possible : sch&#233;ma JSON strict (mode *structured output*) si le fournisseur le permet.</td>
+</tr>
+<tr>
+<td><strong>Concurrence des chargements</strong></td>
+<td>Compteur de requ&#234;tes pour l’overlay &#171; chargement &#187; c&#244;t&#233; frontend afin d’&#233;viter un clignotement si plusieurs `fetch` se terminent &#224; des instants diff&#233;rents.</td>
+</tr>
+</tbody></table>
+
+<hr/>
+
+<h1 class="section-break">12. Conclusion et perspectives</h1>
+
+<h2>12.1. Bilan</h2>
+
+<p>Le projet <strong>TranspoBot</strong> d&#233;montre l’int&#233;gration d’un <strong>syst&#232;me d’information relationnel</strong> (MySQL) avec une <strong>API moderne</strong> (FastAPI) et une couche d’<strong>intelligence artificielle</strong> (Text-to-SQL). L’architecture respecte une s&#233;paration des responsabilit&#233;s : le frontend consomme des services REST, le backend isole les r&#232;gles de s&#233;curit&#233; et la persistance, et le LLM reste un <strong>assistant</strong> soumis &#224; des garde-fous techniques.</p>
+
+<h2>12.2. Perspectives</h2>
+
+<ul><li><strong>Authentification et r&#244;les</strong> (JWT, comptes gestionnaires / lecture seule).  </li></ul>
+<ul><li><strong>Journalisation</strong> des requ&#234;tes SQL g&#233;n&#233;r&#233;es pour audit.  </li></ul>
+<ul><li><strong>Fine-tuning</strong> ou <strong>RAG</strong> (recherche vectorielle sur la documentation m&#233;tier) pour am&#233;liorer la pr&#233;cision des jointures.  </li></ul>
+<ul><li><strong>Tableaux de bord avanc&#233;s</strong> (graphiques, export CSV).  </li></ul>
+<ul><li><strong>Tests automatis&#233;s</strong> (pytest, tests de charge sur `/api/chat`).</li></ul>
+
+<hr/>
+
+<h1 class="section-break">Annexe A — Texte int&#233;gral du prompt syst&#232;me (r&#233;f&#233;rence code)</h1>
+
+<p>Le contenu ci-dessous correspond &#224; la logique du prompt syst&#232;me d&#233;fini dans `app.py` (variables `DB_SCHEMA` et `SYSTEM_PROMPT`). Il est reproduit &#224; des fins documentaires ; toute &#233;volution ult&#233;rieure du code doit &#234;tre refl&#233;t&#233;e dans cette annexe lors des versions du rapport.</p>
+
+<pre>
+Tu es TranspoBot, l&#39;assistant intelligent de la compagnie de transport.
+Tu aides les gestionnaires &#224; interroger la base de donn&#233;es en langage naturel.
+
+[Description des tables : vehicules, chauffeurs, lignes, tarifs, trajets, incidents — voir dictionnaire de donn&#233;es.]
+
+R&#200;GLES IMPORTANTES :
+1. G&#233;n&#232;re UNIQUEMENT des requ&#234;tes SELECT (pas de INSERT, UPDATE, DELETE, DROP).
+2. R&#233;ponds TOUJOURS en JSON avec ce format :
+   {&quot;sql&quot;: &quot;SELECT ...&quot;, &quot;explication&quot;: &quot;Ce que fait la requ&#234;te&quot;}
+3. Si la question ne peut pas &#234;tre r&#233;pondue avec SQL, r&#233;ponds :
+   {&quot;sql&quot;: null, &quot;explication&quot;: &quot;Explication de pourquoi&quot;}
+4. Utilise des alias clairs dans les requ&#234;tes.
+5. Limite les r&#233;sultats &#224; 100 lignes maximum avec LIMIT.
+</pre>
+
+<hr/>
+
+<h1 class="section-break">Annexe B — Sch&#233;ma physique (r&#233;f&#233;rence)</h1>
+
+<p>Le fichier `schema.sql` du d&#233;p&#244;t constitue la <strong>r&#233;f&#233;rence normative</strong> du sch&#233;ma physique (types, contraintes, jeu de donn&#233;es de test). Il doit &#234;tre joint au rapport en annexe PDF ou en lien d&#233;p&#244;t selon les consignes de l’enseignant.</p>
+
+<hr/>
+
+<h1 class="section-break">13. Bibliographie et webographie</h1>
+
+<ul><li>FastAPI. Documentation officielle. https://fastapi.tiangolo.com/  </li></ul>
+<ul><li>Oracle MySQL. Documentation MySQL 8.0. https://dev.mysql.com/doc/  </li></ul>
+<ul><li>OpenAI. Documentation API. https://platform.openai.com/docs  </li></ul>
+<ul><li>Uvicorn. Serveur ASGI. https://www.uvicorn.org/  </li></ul>
+<ul><li>Cardon, G. et al. *Merise* — m&#233;thodes de conception (MCD, MLD, MPD), ressources p&#233;dagogiques GLSi (support de cours ESP/UCAD).  </li></ul>
+
+<hr/>
+
+<p>*Fin du rapport — TranspoBot, projet GLSi L3 ESP/UCAD.*</p>
+</body></html>

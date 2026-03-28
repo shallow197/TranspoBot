@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TranspoBot — Assistant IA Transport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root {
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --ink: #0f172a;
+    --cream: #f8fafc;
+    --border: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    .container { display: block !important; max-width: 100% !important; padding: 0.5rem !important; }
+    .print-root { box-shadow: none !important; border: none !important; }
+    #zone-impression {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      page-break-inside: avoid;
+    }
+    #print-title { display: block !important; margin-bottom: 0.75rem !important; }
+  }
+
+  .site-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .site-header .logo {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.35rem;
+  }
+  .site-header h1 {
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+    font-weight: 700;
+    color: var(--emerald);
+    letter-spacing: -0.02em;
+  }
+  .site-header small { display: block; font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
+
+  .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  @media (min-width: 1024px) {
+    .container { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1.5rem; padding: 1.5rem; }
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  }
+  @media (min-width: 1024px) { .card { padding: 1.25rem 1.35rem; } }
+
+  .tabs-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+  .tab-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.15s, background 0.15s;
+  }
+  .tab-btn:hover { background: #f1f5f9; color: var(--ink); }
+  .tab-btn.active {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--emerald-dark);
+    font-weight: 600;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .section-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.85rem;
+    letter-spacing: -0.01em;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (min-width: 560px) {
+    .stats-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+  }
+  .stat {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 0.65rem;
+    text-align: center;
+    min-width: 0;
+  }
+  .stat .val { font-size: clamp(1.15rem, 3.5vw, 1.65rem); font-weight: 700; color: var(--emerald-dark); word-break: break-word; }
+  .stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 4px; line-height: 1.25; }
+  .stat.stat-recette .val { font-size: clamp(1rem, 3vw, 1.45rem); }
+  .stat.stat-recette { grid-column: 1 / -1; }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (min-width: 800px) {
+    .charts-grid { grid-template-columns: 1fr 1.2fr; align-items: stretch; }
+  }
+  .chart-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem;
+    min-height: 260px;
+    position: relative;
+  }
+  .chart-card h3 { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.5rem; }
+  .chart-wrap { position: relative; height: 220px; }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -0.15rem;
+    padding: 0 0.15rem;
+  }
+  .results table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 480px; }
+  .results th {
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 0.55rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+  }
+  .results td { padding: 0.5rem 0.55rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .results tr:hover td { background: #f8fafc; }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 600; text-transform: lowercase; }
+  .badge-traj-termine { background: #d1fae5; color: #065f46; }
+  .badge-traj-encours { background: #ffedd5; color: #9a3412; }
+  .badge-traj-annule { background: #fee2e2; color: #991b1b; }
+  .badge-traj-planifie { background: #e0e7ff; color: #3730a3; }
+
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-orange { background: #ffedd5; color: #9a3412; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-gray { background: #f1f5f9; color: #475569; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: var(--emerald);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 42px;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--emerald-dark); }
+  .btn-outline {
+    background: transparent;
+    color: var(--emerald-dark);
+    border: 1px solid var(--emerald);
+  }
+  .btn-outline:hover { background: rgba(16, 185, 129, 0.08); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: #cbd5e1; }
+
+  .chat-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chat-box {
+    height: min(380px, 52vh);
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem;
+    margin-bottom: 0.85rem;
+    background: var(--cream);
+    -webkit-overflow-scrolling: touch;
+  }
+  .msg { margin-bottom: 0.75rem; }
+  .msg.bot { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+  .msg.user .bubble {
+    background: var(--emerald);
+    color: #fff;
+    margin-left: auto;
+    border: none;
+  }
+  .msg.bot .bubble {
+    background: #fff;
+    border: 1px solid var(--border);
+    word-break: break-word;
+  }
+  .bubble {
+    display: inline-block;
+    padding: 0.6rem 0.95rem;
+    border-radius: 12px;
+    max-width: 94%;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .msg.user { text-align: right; }
+
+  .sql-preview {
+    background: var(--ink);
+    color: #94a3b8;
+    font-family: ui-monospace, 'Cascadia Code', monospace;
+    font-size: 0.72rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-width: 94%;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chat-input { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    background: #fff;
+  }
+  .chat-input input:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+
+  .suggestions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+  .suggestions button {
+    background: var(--cream);
+    color: var(--emerald-dark);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 20px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.76rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 34px;
+  }
+  .suggestions button:hover { background: rgba(16, 185, 129, 0.1); }
+
+  .history-list { display: flex; flex-direction: column; gap: 0.4rem; max-height: 320px; overflow-y: auto; }
+  .history-item {
+    text-align: left;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--cream);
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .history-item:hover { border-color: var(--emerald); background: #fff; }
+
+  #map { height: min(420px, 65vh); width: 100%; border-radius: 10px; border: 1px solid var(--border); z-index: 1; }
+
+  .muted { color: var(--muted); font-size: 0.85rem; }
+  .empty-state { color: var(--muted); font-size: 0.88rem; padding: 1rem 0; }
+
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(248, 250, 252, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(3px);
+  }
+  .loading-overlay.hidden { display: none !important; }
+  .loading-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--emerald-dark);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(16, 185, 129, 0.2);
+    border-top-color: var(--emerald);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div id="loading-overlay" class="loading-overlay hidden" aria-live="polite" aria-busy="false">
+  <div class="loading-inner">
+    <div class="spinner" role="status"></div>
+    <span>Chargement…</span>
+  </div>
+</div>
+
+<header class="site-header no-print">
+  <div class="logo" aria-hidden="true">🚌</div>
+  <div>
+    <h1>TranspoBot</h1>
+    <small>Assistant IA — Gestion de transport</small>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card no-print">
+    <nav class="tabs-nav" role="tablist" aria-label="Sections principales">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="dashboard" onclick="showTab('dashboard')">Tableau de bord</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="vehicules" onclick="showTab('vehicules')">Véhicules</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="chauffeurs" onclick="showTab('chauffeurs')">Chauffeurs</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="incidents" onclick="showTab('incidents')">Incidents</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="historique" onclick="showTab('historique')">Historique</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="carte" onclick="showTab('carte')">Carte</button>
+    </nav>
+
+    <div id="tab-dashboard" class="tab-panel active" role="tabpanel">
+      <p class="section-title">Indicateurs</p>
+      <div class="stats-grid" id="stats">
+        <div class="stat"><div class="val">—</div><div class="lbl">Trajets terminés</div></div>
+        <div class="stat"><div class="val">—</div><div class="lbl">En cours</div></div>
+        <div class="stat"><div class="val">—</div><div class="lbl">Véhicules actifs</div></div>
+        <div class="stat"><div class="val">—</div><div class="lbl">Incidents ouverts</div></div>
+        <div class="stat stat-recette"><div class="val">—</div><div class="lbl">Recette totale (trajets terminés)</div></div>
+      </div>
+
+      <p class="section-title">Analyses</p>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Véhicules par statut</h3>
+          <div class="chart-wrap"><canvas id="chart-vehicules" aria-label="Camembert véhicules"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Recettes — 6 derniers trajets terminés</h3>
+          <div class="chart-wrap"><canvas id="chart-recettes" aria-label="Barres recettes"></canvas></div>
+        </div>
+      </div>
+
+      <p class="section-title">Trajets récents</p>
+      <div class="results" id="trajets-table"><p class="muted">Chargement…</p></div>
+    </div>
+
+    <div id="tab-vehicules" class="tab-panel" role="tabpanel">
+      <p class="section-title">Flotte</p>
+      <div class="results table-wrap" id="vehicules-table"><p class="muted">Ouvrez cet onglet pour charger la liste.</p></div>
+    </div>
+
+    <div id="tab-chauffeurs" class="tab-panel" role="tabpanel">
+      <p class="section-title">Équipe</p>
+      <div class="results table-wrap" id="chauffeurs-table"><p class="muted">Ouvrez cet onglet pour charger la liste.</p></div>
+    </div>
+
+    <div id="tab-incidents" class="tab-panel" role="tabpanel">
+      <p class="section-title">Incidents signalés</p>
+      <div class="results table-wrap" id="incidents-table"><p class="muted">Ouvrez cet onglet pour charger la liste.</p></div>
+    </div>
+
+    <div id="tab-historique" class="tab-panel" role="tabpanel">
+      <p class="section-title">Questions récentes</p>
+      <p class="muted" style="margin-bottom:0.75rem;font-size:0.82rem;">Les 10 dernières questions (stockées localement).</p>
+      <div class="history-list" id="history-list"></div>
+      <button type="button" class="btn btn-ghost" style="margin-top:0.75rem" onclick="clearChatHistory()">Effacer l'historique</button>
+    </div>
+
+    <div id="tab-carte" class="tab-panel" role="tabpanel">
+      <p class="section-title">Lignes de transport</p>
+      <p class="muted" style="margin-bottom:0.75rem;font-size:0.82rem;">OpenStreetMap — cliquez sur un marqueur pour le détail.</p>
+      <div id="map"></div>
+    </div>
+  </div>
+
+  <div class="card print-root" id="zone-impression">
+    <p class="section-title no-print">Assistant TranspoBot</p>
+    <div class="chat-toolbar no-print">
+      <button type="button" class="btn btn-outline" onclick="exportChatPdf()">Exporter PDF</button>
+      <button type="button" class="btn btn-outline" onclick="exportChatExcel()">Exporter Excel</button>
+      <button type="button" class="btn btn-ghost" onclick="clearChatPanel()">Nettoyer le chat</button>
+    </div>
+    <p class="section-title" style="display:none" id="print-title" aria-hidden="true">Conversation TranspoBot</p>
+
+    <div class="suggestions no-print">
+      <button type="button" onclick="ask('Combien de trajets ont été effectués cette semaine ?')">Trajets cette semaine</button>
+      <button type="button" onclick="ask('Quel chauffeur a le plus de trajets ?')">Meilleur chauffeur</button>
+      <button type="button" onclick="ask('Quels véhicules sont en maintenance ?')">Véhicules en maintenance</button>
+      <button type="button" onclick="ask('Liste les incidents graves non résolus')">Incidents graves</button>
+      <button type="button" onclick="ask('Quelle est la recette totale du mois de mars 2026 ?')">Recette mars 2026</button>
+    </div>
+
+    <div class="chat-box" id="chat-box">
+      <div class="msg bot">
+        <div class="bubble">Bonjour ! Je suis TranspoBot, votre assistant intelligent. Posez-moi une question sur votre flotte, vos trajets ou vos chauffeurs.</div>
+      </div>
+    </div>
+
+    <div class="chat-input no-print">
+      <input type="text" id="user-input" placeholder="Ex : Combien de trajets ce mois-ci ?" autocomplete="off"
+        onkeypress="if(event.key==='Enter') sendMessage()">
+      <button type="button" class="btn" onclick="sendMessage()">Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const API = '';
+const LS_HISTORY_KEY = 'transpobot_chat_history_v1';
+const MAX_HISTORY = 10;
+
+let loadingCount = 0;
+let chartPie = null;
+let chartBar = null;
+let mapInstance = null;
+
+const loadedTabs = { vehicules: false, chauffeurs: false, incidents: false };
+
+function beginLoading() {
+  loadingCount++;
+  const el = document.getElementById('loading-overlay');
+  el.classList.remove('hidden');
+  el.setAttribute('aria-busy', 'true');
+}
+function endLoading() {
+  loadingCount = Math.max(0, loadingCount - 1);
+  if (loadingCount === 0) {
+    const el = document.getElementById('loading-overlay');
+    el.classList.add('hidden');
+    el.setAttribute('aria-busy', 'false');
+  }
+}
+
+function escapeHtml(s) {
+  if (s == null || s === '') return '';
+  const d = document.createElement('div');
+  d.textContent = String(s);
+  return d.innerHTML;
+}
+
+function formatChatBubbleText(s) {
+  return escapeHtml(s).replace(/\n/g, '<br>');
+}
+
+/** Retire le SQL du début de `answer` quand le backend renvoie aussi `sql` séparément. */
+function stripSqlFromAnswer(answer, sql) {
+  if (!answer) return '';
+  if (!sql) return answer;
+  if (answer.startsWith(sql)) {
+    let rest = answer.slice(sql.length);
+    rest = rest.replace(/^\s*,\s*[\r\n]+/, '').trimStart();
+    return rest;
+  }
+  return answer;
+}
+
+function formatFCFA(value) {
+  const n = Number(value);
+  if (Number.isNaN(n)) return '—';
+  return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n) + '\u00A0FCFA';
+}
+
+function badgeStatutVehicule(statut) {
+  const s = (statut || '').toLowerCase();
+  let cls = 'badge-gray';
+  if (s === 'actif') cls = 'badge-green';
+  else if (s === 'maintenance') cls = 'badge-orange';
+  else if (s === 'hors_service') cls = 'badge-red';
+  return `<span class="badge ${cls}">${escapeHtml(statut)}</span>`;
+}
+
+function badgeGravite(g) {
+  const s = (g || '').toLowerCase();
+  let cls = 'badge-gray';
+  if (s === 'faible') cls = 'badge-green';
+  else if (s === 'moyen') cls = 'badge-orange';
+  else if (s === 'grave') cls = 'badge-red';
+  return `<span class="badge ${cls}">${escapeHtml(g)}</span>`;
+}
+
+function badgeTrajetStatut(statut) {
+  const s = (statut || '').toLowerCase();
+  if (s === 'termine') return 'badge-traj-termine';
+  if (s === 'en_cours') return 'badge-traj-encours';
+  if (s === 'annule') return 'badge-traj-annule';
+  return 'badge-traj-planifie';
+}
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const toRad = x => x * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2
+    + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(a)) * 10) / 10;
+}
+
+const LIGNES_CARTE = [
+  { code: 'L1', nom: 'Ligne Dakar — Thiès', from: [14.6937, -17.4441], to: [14.7910, -16.9256], color: '#10b981' },
+  { code: 'L2', nom: 'Ligne Dakar — Mbour', from: [14.6937, -17.4441], to: [14.3850, -16.9650], color: '#059669' },
+  { code: 'L3', nom: 'Ligne Plateau — Pikine', from: [14.6741, -17.4394], to: [14.7469, -17.3942], color: '#34d399' },
+  { code: 'L4', nom: 'Ligne Centre-ville — AIBD', from: [14.6741, -17.4394], to: [14.7397, -17.0682], color: '#047857' },
+];
+
+function initMap() {
+  if (mapInstance) {
+    setTimeout(() => mapInstance.invalidateSize(), 150);
+    return;
+  }
+  const mapEl = document.getElementById('map');
+  if (!mapEl) return;
+  mapInstance = L.map('map').setView([14.65, -17.25], 9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap',
+    maxZoom: 19,
+  }).addTo(mapInstance);
+
+  LIGNES_CARTE.forEach(line => {
+    const dist = haversineKm(line.from[0], line.from[1], line.to[0], line.to[1]);
+    const popupHtml = `<strong>${escapeHtml(line.nom)}</strong><br>Distance ≈ ${dist} km`;
+    const mk = latlng => L.circleMarker(latlng, { radius: 8, color: line.color, fillColor: line.color, fillOpacity: 0.85, weight: 2 });
+    mk(line.from).addTo(mapInstance).bindPopup(popupHtml);
+    mk(line.to).addTo(mapInstance).bindPopup(popupHtml);
+    L.polyline([line.from, line.to], { color: line.color, weight: 4, opacity: 0.75 }).addTo(mapInstance);
+  });
+
+  setTimeout(() => mapInstance.invalidateSize(), 200);
+}
+
+let chatExportRows = [];
+
+function pushChatExport(role, text) {
+  chatExportRows.push({
+    role: role === 'user' ? 'Utilisateur' : 'TranspoBot',
+    text: String(text || '').replace(/\r?\n/g, ' '),
+    date: new Date().toISOString(),
+  });
+}
+
+function getHistory() {
+  try {
+    const raw = localStorage.getItem(LS_HISTORY_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+
+function saveHistoryItem(question) {
+  const q = question.trim();
+  if (!q) return;
+  let list = getHistory().filter(x => x !== q);
+  list.unshift(q);
+  list = list.slice(0, MAX_HISTORY);
+  localStorage.setItem(LS_HISTORY_KEY, JSON.stringify(list));
+  renderHistory();
+}
+
+function renderHistory() {
+  const el = document.getElementById('history-list');
+  if (!el) return;
+  const list = getHistory();
+  el.innerHTML = '';
+  if (!list.length) {
+    el.innerHTML = '<p class="empty-state">Aucune question enregistrée.</p>';
+    return;
+  }
+  list.forEach(q => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'history-item';
+    b.textContent = q;
+    b.addEventListener('click', () => ask(q));
+    el.appendChild(b);
+  });
+}
+
+function clearChatHistory() {
+  localStorage.removeItem(LS_HISTORY_KEY);
+  renderHistory();
+}
+
+function clearChatPanel() {
+  chatExportRows = [];
+  const input = document.getElementById('user-input');
+  if (input) input.value = '';
+  const box = document.getElementById('chat-box');
+  if (box) {
+    box.innerHTML = `
+      <div class="msg bot">
+        <div class="bubble">Bonjour ! Je suis TranspoBot, votre assistant intelligent. Posez-moi une question sur votre flotte, vos trajets ou vos chauffeurs.</div>
+      </div>`;
+  }
+}
+
+function exportChatPdf() {
+  if (!chatExportRows.length) {
+    alert('Aucun échange à exporter. Posez d’abord une question au chat.');
+    return;
+  }
+  const pt = document.getElementById('print-title');
+  if (pt) { pt.style.display = 'block'; pt.setAttribute('aria-hidden', 'false'); }
+  window.print();
+  if (pt) { pt.style.display = 'none'; pt.setAttribute('aria-hidden', 'true'); }
+}
+
+function exportChatExcel() {
+  if (!chatExportRows.length) {
+    alert('Aucun échange à exporter. Posez d’abord une question au chat.');
+    return;
+  }
+  const header = 'Rôle;Contenu;Date (ISO)';
+  const lines = chatExportRows.map(r => {
+    const a = r.role.replace(/"/g, '""');
+    const b = r.text.replace(/"/g, '""');
+    const c = r.date;
+    return `"${a}";"${b}";"${c}"`;
+  });
+  const csv = '\uFEFF' + header + '\n' + lines.join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `transpobot-chat-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    const on = btn.dataset.tab === name;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    const id = panel.id.replace('tab-', '');
+    panel.classList.toggle('active', id === name);
+  });
+
+  if (name === 'vehicules' && !loadedTabs.vehicules) { loadVehicules(); loadedTabs.vehicules = true; }
+  if (name === 'chauffeurs' && !loadedTabs.chauffeurs) { loadChauffeurs(); loadedTabs.chauffeurs = true; }
+  if (name === 'incidents' && !loadedTabs.incidents) { loadIncidents(); loadedTabs.incidents = true; }
+  if (name === 'historique') renderHistory();
+  if (name === 'carte') {
+    setTimeout(() => {
+      initMap();
+      if (mapInstance) mapInstance.invalidateSize();
+    }, 200);
+  }
+}
+
+function destroyCharts() {
+  if (chartPie) { chartPie.destroy(); chartPie = null; }
+  if (chartBar) { chartBar.destroy(); chartBar = null; }
+}
+
+async function refreshDashboardCharts() {
+  try {
+    const [vr, tr] = await Promise.all([
+      fetch(`${API}/api/vehicules`),
+      fetch(`${API}/api/trajets/recent`),
+    ]);
+    const vehicules = await vr.json();
+    const trajets = await tr.json();
+
+    const counts = { actif: 0, maintenance: 0, hors_service: 0 };
+    vehicules.forEach(v => {
+      const s = (v.statut || '').toLowerCase();
+      if (s in counts) counts[s]++;
+    });
+
+    const termines = trajets.filter(t => t.statut === 'termine').slice(0, 6);
+    const labelsBar = termines.map(t => {
+      const lab = (t.ligne || 'Trajet').slice(0, 22);
+      return lab.length < (t.ligne || '').length ? lab + '…' : lab;
+    });
+    const dataBar = termines.map(t => Number(t.recette) || 0);
+
+    const emerald = ['#10b981', '#059669', '#34d399', '#047857', '#6ee7b7', '#064e3b'];
+
+    destroyCharts();
+
+    const ctxPie = document.getElementById('chart-vehicules');
+    const ctxBar = document.getElementById('chart-recettes');
+    if (ctxPie && vehicules.length) {
+      chartPie = new Chart(ctxPie, {
+        type: 'doughnut',
+        data: {
+          labels: ['Actif', 'Maintenance', 'Hors service'],
+          datasets: [{
+            data: [counts.actif, counts.maintenance, counts.hors_service],
+            backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+            borderWidth: 0,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { family: 'Inter' }, color: '#0f172a' } },
+          },
+        },
+      });
+    } else if (ctxPie) {
+      chartPie = new Chart(ctxPie, {
+        type: 'doughnut',
+        data: { labels: ['Aucune donnée'], datasets: [{ data: [1], backgroundColor: ['#e2e8f0'] }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+      });
+    }
+
+    if (ctxBar && termines.length) {
+      chartBar = new Chart(ctxBar, {
+        type: 'bar',
+        data: {
+          labels: labelsBar,
+          datasets: [{
+            label: 'Recette (FCFA)',
+            data: dataBar,
+            backgroundColor: emerald,
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { ticks: { font: { size: 10 }, maxRotation: 45 }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { font: { size: 10 } }, grid: { color: '#f1f5f9' } },
+          },
+          plugins: { legend: { display: false } },
+        },
+      });
+    } else if (ctxBar) {
+      chartBar = new Chart(ctxBar, {
+        type: 'bar',
+        data: { labels: ['—'], datasets: [{ data: [0], backgroundColor: '#e2e8f0' }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } },
+      });
+    }
+  } catch (e) {
+    console.warn('Graphiques non disponibles', e);
+  }
+}
+
+async function loadStats() {
+  beginLoading();
+  try {
+    const r = await fetch(`${API}/api/stats`);
+    const d = await r.json();
+    const vals = document.querySelectorAll('#stats .val');
+    vals[0].textContent = d.total_trajets ?? '—';
+    vals[1].textContent = d.trajets_en_cours ?? '—';
+    vals[2].textContent = d.vehicules_actifs ?? '—';
+    vals[3].textContent = d.incidents_ouverts ?? '—';
+    vals[4].textContent = formatFCFA(d.recette_totale);
+  } catch (e) {
+    console.warn('Stats non disponibles', e);
+  } finally {
+    endLoading();
+  }
+}
+
+async function loadTrajets() {
+  beginLoading();
+  try {
+    const r = await fetch(`${API}/api/trajets/recent`);
+    const data = await r.json();
+    const container = document.getElementById('trajets-table');
+    if (!data.length) {
+      container.innerHTML = '<p class="empty-state">Aucun trajet</p>';
+      return;
+    }
+    const rows = data.slice(0, 8).map(t => `
+      <tr>
+        <td>${escapeHtml(t.ligne)}</td>
+        <td>${escapeHtml(t.chauffeur_nom)}</td>
+        <td>${escapeHtml(new Date(t.date_heure_depart).toLocaleDateString('fr'))}</td>
+        <td><span class="badge ${badgeTrajetStatut(t.statut)}">${escapeHtml(t.statut)}</span></td>
+      </tr>`).join('');
+    container.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Ligne</th><th>Chauffeur</th><th>Date</th><th>Statut</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } catch (e) {
+    console.warn('Trajets non disponibles', e);
+    document.getElementById('trajets-table').innerHTML = '<p class="empty-state">Impossible de charger les trajets.</p>';
+  } finally {
+    endLoading();
+  }
+}
+
+async function loadVehicules() {
+  const container = document.getElementById('vehicules-table');
+  container.innerHTML = '<p class="muted">Chargement…</p>';
+  beginLoading();
+  try {
+    const r = await fetch(`${API}/api/vehicules`);
+    const data = await r.json();
+    if (!data.length) {
+      container.innerHTML = '<p class="empty-state">Aucun véhicule</p>';
+      return;
+    }
+    const rows = data.map(v => `
+      <tr>
+        <td><strong>${escapeHtml(v.immatriculation)}</strong></td>
+        <td>${escapeHtml(v.type)}</td>
+        <td>${escapeHtml(v.capacite)}</td>
+        <td>${badgeStatutVehicule(v.statut)}</td>
+        <td>${escapeHtml(v.kilometrage)}</td>
+      </tr>`).join('');
+    container.innerHTML = `<table><thead><tr><th>Immat.</th><th>Type</th><th>Cap.</th><th>Statut</th><th>Km</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) {
+    console.warn(e);
+    container.innerHTML = '<p class="empty-state">Impossible de charger les véhicules.</p>';
+  } finally {
+    endLoading();
+  }
+}
+
+async function loadChauffeurs() {
+  const container = document.getElementById('chauffeurs-table');
+  container.innerHTML = '<p class="muted">Chargement…</p>';
+  beginLoading();
+  try {
+    const r = await fetch(`${API}/api/chauffeurs`);
+    const data = await r.json();
+    if (!data.length) {
+      container.innerHTML = '<p class="empty-state">Aucun chauffeur</p>';
+      return;
+    }
+    const rows = data.map(c => `
+      <tr>
+        <td>${escapeHtml(c.nom)} ${escapeHtml(c.prenom)}</td>
+        <td>${escapeHtml(c.telephone || '—')}</td>
+        <td>${escapeHtml(c.numero_permis)}</td>
+        <td>${escapeHtml(c.categorie_permis || '—')}</td>
+        <td><span class="badge ${c.disponibilite ? 'badge-green' : 'badge-gray'}">${c.disponibilite ? 'dispo' : 'indispo'}</span></td>
+        <td>${escapeHtml(c.immatriculation || '—')}</td>
+      </tr>`).join('');
+    container.innerHTML = `<table><thead><tr><th>Nom</th><th>Tél.</th><th>Permis</th><th>Cat.</th><th>Statut</th><th>Véhicule</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) {
+    console.warn(e);
+    container.innerHTML = '<p class="empty-state">Impossible de charger les chauffeurs.</p>';
+  } finally {
+    endLoading();
+  }
+}
+
+function truncate(str, max) {
+  const t = String(str || '');
+  if (t.length <= max) return t;
+  return t.slice(0, max) + '…';
+}
+
+async function loadIncidents() {
+  const container = document.getElementById('incidents-table');
+  container.innerHTML = '<p class="muted">Chargement…</p>';
+  beginLoading();
+  try {
+    const r = await fetch(`${API}/api/incidents`);
+    const data = await r.json();
+    if (!data.length) {
+      container.innerHTML = '<p class="empty-state">Aucun incident</p>';
+      return;
+    }
+    const rows = data.map(i => {
+      const dateStr = i.date_incident
+        ? new Date(i.date_incident).toLocaleString('fr', { dateStyle: 'short', timeStyle: 'short' })
+        : '—';
+      return `
+      <tr>
+        <td>${escapeHtml(dateStr)}</td>
+        <td>${escapeHtml(i.incident_type || i.type || '')}</td>
+        <td>${badgeGravite(i.gravite)}</td>
+        <td>${escapeHtml(i.ligne_code || '')} ${escapeHtml(i.ligne_nom || '')}</td>
+        <td>${escapeHtml(i.chauffeur_nom || '')} ${escapeHtml(i.chauffeur_prenom || '')}</td>
+        <td><span class="badge ${i.resolu ? 'badge-green' : 'badge-orange'}">${i.resolu ? 'résolu' : 'ouvert'}</span></td>
+        <td>${escapeHtml(truncate(i.description, 80))}</td>
+      </tr>`;
+    }).join('');
+    container.innerHTML = `<table><thead><tr><th>Date</th><th>Type</th><th>Gravité</th><th>Ligne</th><th>Chauffeur</th><th>État</th><th>Description</th></tr></thead><tbody>${rows}</tbody></table>`;
+  } catch (e) {
+    console.warn(e);
+    container.innerHTML = '<p class="empty-state">Impossible de charger les incidents.</p>';
+  } finally {
+    endLoading();
+  }
+}
+
+function ask(q) {
+  document.getElementById('user-input').value = q;
+  sendMessage();
+}
+
+function addMessage(role, text, sql = null) {
+  const box = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  if (role === 'bot' && sql != null) {
+    const safeSql = `<div class="sql-preview" aria-label="Requête SQL">${escapeHtml(sql)}</div>`;
+    const bubbleInner = `,<br>${text}`;
+    div.innerHTML = `${safeSql}<div class="bubble">${bubbleInner}</div>`;
+  } else {
+    div.innerHTML = `<div class="bubble">${text}</div>`;
+  }
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const question = input.value.trim();
+  if (!question) return;
+  input.value = '';
+  addMessage('user', escapeHtml(question));
+  pushChatExport('user', question);
+  addMessage('bot', 'Analyse en cours…');
+
+  beginLoading();
+  try {
+    const r = await fetch(`${API}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question }),
+    });
+    const data = await r.json();
+    document.querySelector('.msg.bot:last-child').remove();
+    const texteLisible = stripSqlFromAnswer(data.answer || '', data.sql);
+    addMessage('bot', formatChatBubbleText(texteLisible), data.sql || null);
+    pushChatExport('bot', texteLisible + (data.sql ? '\n\n--- SQL ---\n' + data.sql : ''));
+    saveHistoryItem(question);
+  } catch (e) {
+    document.querySelector('.msg.bot:last-child').remove();
+    addMessage('bot', 'Erreur de connexion au serveur.');
+    pushChatExport('bot', 'Erreur de connexion au serveur.');
+  } finally {
+    endLoading();
+  }
+}
+
+(async function init() {
+  await Promise.all([loadStats(), loadTrajets()]);
+  await refreshDashboardCharts();
+  renderHistory();
+})();
+</script>
+</body>
+</html>
